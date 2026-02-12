@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Con yêu mẹ</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const message = "con yêu mẹ chúc mẹ luôn bình an, khỏe mạnh, làm ăn phát đạt còn nuôi con :)  ";
+        const spaceBetween = "  ";
+        const fullText = message + spaceBetween;
+
+        const fontSize = 26;
+        const rowHeight = 40;
+        const speed = 1.5;
+
+        ctx.font = fontSize + "px Arial";
+
+        const rows = [];
+        const totalRows = Math.floor(canvas.height / rowHeight);
+
+        for (let i = 0; i < totalRows; i++) {
+            rows.push({
+                y: i * rowHeight,
+                offset: 0,
+                delay: i * 100 // mỗi hàng trễ 0.1s
+            });
+        }
+
+        function drawRow(row, index) {
+            const textWidth = ctx.measureText(fullText).width;
+
+            let x = -row.offset;
+
+            while (x < canvas.width) {
+                ctx.fillText(fullText, x, row.y);
+                x += textWidth;
+            }
+
+            row.offset += speed;
+            if (row.offset > textWidth) {
+                row.offset = 0;
+            }
+        }
+
+        function animate(time) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#ff66b2"; // màu hồng
+            ctx.font = fontSize + "px Arial";
+
+            rows.forEach((row, index) => {
+                if (time > row.delay) {
+                    drawRow(row, index);
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+
+</html>
